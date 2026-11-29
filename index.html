@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>pgsmith playground: Flagsmith flags evaluated inside Postgres</title>
-<meta name="description" content="Real PostgreSQL runs in your browser with pgsmith installed: run Flagsmith's own engine tests, query flags for any user and plan a rollout over 10,000 users.">
+<title>pgsmith playground</title>
+<meta name="description" content="PostgreSQL 19 with the pgsmith extension, running in your browser. Write SQL against Flagsmith flags, run Flagsmith's engine tests, and check answers against Flagsmith's own API and Python engine.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="pgsmith playground: Flagsmith flags evaluated inside Postgres">
-<meta property="og:description" content="Run Flagsmith's own engine tests against pgsmith in your browser, query flags for any user and plan a rollout.">
+<meta property="og:title" content="pgsmith playground">
+<meta property="og:description" content="Flagsmith's flag engine, written in SQL. Try it on a real PostgreSQL that runs in your browser.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -46,83 +46,10 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
-<style>
-/* page CSS: the app windows (the product's own UI, live), inside their visuals only */
-.hero__window { background:
-  radial-gradient(120% 60% at 70% 118%, #4f6b52 0 40%, transparent 41%),
-  radial-gradient(90% 50% at 10% 108%, #3f5a47 0 42%, transparent 43%),
-  radial-gradient(80% 40% at 60% 92%, #8fa9a0 0 40%, transparent 41%),
-  linear-gradient(#5d7f88, #a7c0bd 70%, #c9d3c8); }
-.pgw { --w-bg: #0f1412; --w-line: rgb(227 226 218 / .09); --w-soft: rgb(227 226 218 / .05);
-  background: var(--w-bg); color: var(--p-ink); border-radius: var(--r-lg); overflow: hidden;
-  box-shadow: 0 0 0 1px var(--w-line), 0 30px 60px -30px rgb(0 0 0 / .8); font: 400 14px/1.45 var(--font-text); text-align: left; }
-.pgw__bar { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 16px; border-bottom: 1px solid var(--w-line); color: var(--p-muted); font: 400 13px/1 var(--font-mono); white-space: nowrap; overflow: hidden; }
-.pgw__bar b { color: var(--p-ink); font-weight: 500; }
-.pgw__dots { display: inline-flex; gap: 6px; } .pgw__dots i { width: 10px; height: 10px; border-radius: 50%; background: rgb(227 226 218 / .16); }
-.pgw__sp { flex: 1; }
-.chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 4px; background: var(--w-soft); color: var(--p-muted); font: 500 13px/1 var(--font-text); }
-.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.chip[data-state="ready"] { color: var(--p-accent); } .chip[data-state="busy"] { color: #d9c27a; } .chip[data-state="error"] { color: #e59a8a; }
-.pgw__body { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 420px; }
-.pgw__side { border-right: 1px solid var(--w-line); padding: 16px; display: grid; align-content: start; gap: 14px; }
-.pgw__main { padding: 16px 18px; min-width: 0; display: grid; align-content: start; gap: 14px; }
-.boot { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.boot li { display: grid; grid-template-columns: 16px 1fr auto; gap: 10px; align-items: center; color: var(--p-muted); }
-.boot li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor; justify-self: center; }
-.boot li[data-done] { color: var(--p-ink); } .boot li[data-done]::before { background: var(--p-accent); border-color: var(--p-accent); }
-.boot li[data-active]::before { border-color: #d9c27a; }
-.boot time { font: 400 13px/1 var(--font-mono); color: var(--p-muted); }
-.sql { margin: 0; font: 400 13px/1.6 var(--font-mono); color: #c9d6cf; white-space: pre-wrap; word-break: break-word; }
-.sql .k { color: var(--p-accent); } .sql .s { color: #e3c99a; }
-.res { width: 100%; border-collapse: collapse; font: 400 13px/1.4 var(--font-mono); }
-.res th { text-align: left; font: 500 13px/1 var(--font-text); color: var(--p-muted); padding: 0 12px 8px 0; border-bottom: 1px solid var(--w-line); white-space: nowrap; }
-.res td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--w-line); vertical-align: top; overflow-wrap: anywhere; }
-.res td.on { color: var(--p-accent); } .res td.off, .res .off { color: var(--p-muted); }
-.st--ok { color: var(--p-accent); } .st--warn { color: #d9c27a; } .st--fail { color: #e59a8a; } .st--info { color: var(--p-muted); }
-.res tbody tr { animation: rowin .5s ease both; } @keyframes rowin { from { background: rgb(159 199 184 / .14); } to { background: transparent; } }
-.note { margin: 0; color: var(--p-muted); font: 400 13px/1.45 var(--font-text); }
-.pgw__bar .note { font-family: var(--font-mono); }
-.pane-label { margin: 0; font: 500 13px/1 var(--font-text); color: var(--p-muted); }
-code { font-family: var(--font-mono); font-size: .92em; }
-.hero .hero__c .hero__lead { color: var(--p-ink); }
-.head-row { margin-bottom: var(--head-gap); align-items: start; }
-.head-row h2 { margin: 0; } .head-row p { margin: 0; }
-.res td:first-child { white-space: nowrap; }
-/* the engine tests: one cell a case, per tier */
-.tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; padding: 40px 32px; min-height: 420px; align-content: center; }
-.tier { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "h t" "c c"; gap: 20px 24px; align-items: end; }
-.tier__h { grid-area: h; display: grid; gap: 4px; } .tier__h h3 { margin: 0; font: 500 16px/1.3 var(--font-text); } .tier .tally { grid-area: t; } .tier .cells { grid-area: c; }
-.cells { display: grid; grid-template-columns: repeat(23, minmax(0, 1fr)); gap: 4px; }
-.cells i { aspect-ratio: 1; border-radius: 3px; background: rgb(227 226 218 / .08); transition: background .25s ease, transform .25s ease; }
-.cells i[data-r="pass"] { background: var(--p-accent); } .cells i[data-r="design"] { background: #50605a; } .cells i[data-r="fail"] { background: #e59a8a; transform: scale(1.2); }
-.tally { margin: 0; font: 500 28px/1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; text-align: right; }
-.tally small { display: block; margin-top: 6px; font: 400 13px/1.3 var(--font-text); color: var(--p-muted); letter-spacing: 0; }
-.pgw__foot { display: flex; align-items: center; gap: 16px; padding: 12px 24px; border-top: 1px solid var(--w-line); color: var(--p-muted); font-size: 13px; }
-.legend { display: flex; gap: 16px; flex-wrap: wrap; } .legend span { display: inline-flex; align-items: center; gap: 6px; } .legend span::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--c); }
-.ctl { min-height: 44px; padding: 0 16px; border: 1px solid var(--w-line); border-radius: var(--r-sm); background: var(--w-soft); color: var(--p-ink); font: 500 14px/1 var(--font-text); cursor: pointer; transition: background .2s ease, transform .1s ease; }
-.ctl:hover { background: rgb(227 226 218 / .1); } .ctl:active { transform: translateY(1px); } .ctl[disabled] { opacity: .5; cursor: progress; }
-/* the flags, rollout and import panes */
-.fld { display: grid; gap: 8px; } .fld label { font: 500 14px/1.3 var(--font-text); color: var(--p-muted); }
-.fld input, .fld textarea, .fld select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--w-line); border-radius: var(--r-sm); background: #0b0f0d; color: var(--p-ink); font: 400 16px/1.4 var(--font-mono); }
-.fld textarea { min-height: 112px; resize: vertical; }
-.fld input:focus-visible, .fld textarea:focus-visible, .fld select:focus-visible { outline: 2px solid var(--p-action); outline-offset: 1px; }
-.range { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 16px; align-items: center; }
-.range input { width: 100%; accent-color: var(--p-accent); min-height: 44px; padding: 0; border: 0; background: none; }
-.range output { font: 500 28px/1 var(--font-display); text-align: right; font-variant-numeric: tabular-nums; }
-.bar-cell { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; }
-.bar-cell i { display: block; height: 6px; border-radius: 3px; background: var(--p-accent); min-width: 2px; transition: width .4s ease; }
-.frame-app .pgw__body { min-height: 480px; }
-.mo-pc__visual .pgw { height: 100%; } .codecard { padding: 28px; display: grid; gap: 14px; align-content: start; height: 100%; min-height: 320px; }
-.codecard .sql { font-size: 14px; }
-.drop { padding: 16px; border: 1px dashed rgb(227 226 218 / .22); border-radius: var(--r-md); }
-.cmd { display: block; padding: 12px 14px; border-radius: var(--r-sm); background: #0b0f0d; font: 400 13px/1.5 var(--font-mono); color: #c9d6cf; overflow-wrap: anywhere; }
-@media (max-width: 1023px) { .pgw__body { grid-template-columns: 1fr; } .pgw__side { border-right: 0; border-bottom: 1px solid var(--w-line); } .tiers { grid-template-columns: 1fr; gap: 32px; } .frame-app .pgw__body { min-height: 0; } }
-.pgw__bar b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 639px) { .pgw__dots { display: none; } .pgw__bar .note { display: none; }
-  .hero .res tbody tr:nth-child(n+2), .hero [data-hero-time] { display: none; } .hero .pgw__main { padding: 12px 14px; gap: 10px; }
-  .codecard { min-height: 0; padding: 20px; } .codecard .sql { font-size: 13px; } }
-@media (max-width: 639px) { .hero .pgw__side { display: none; } .pgw__bar .hide-sm { display: none; } .tiers { padding: 16px; } .pgw__foot { flex-wrap: wrap; padding: 12px 16px; } .res th:nth-child(4), .res td:nth-child(4) { display: none; } #import .res th:nth-child(3), #import .res td:nth-child(3) { display: table-cell; } }
-</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/sql.css">
+<link rel="stylesheet" href="css/tests.css">
+<link rel="stylesheet" href="css/flagsmith.css">
 </head>
 <body>
 <!-- type: software
@@ -133,61 +60,46 @@ code { font-family: var(--font-mono); font-size: .92em; }
      moments: pinned-chapters in #install (three steps from a release asset to SQL, one frame changing per step) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>pgsmith</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#tests">Tests <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">In this tab</p>
-              <a href="#tests">Engine tests<span>230 cases from Flagsmith</span></a>
-              <a href="#flags">Flags for a user<span>Any identity and traits</span></a>
-              <a href="#rollout">Rollout plan<span>Who a change moves</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Your data</p>
-              <a href="#import">Import a document<span>Read in this tab only</span></a>
-              <a href="#install">Install pgsmith<span>One command, any Postgres</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#flags">Flags</a></div>
-      <div class="nav__item"><a class="nav__link" href="#rollout">Rollouts</a></div>
-      <div class="nav__item"><a class="nav__link" href="#install">Install</a></div>
-      <div class="nav__item"><a class="nav__link" href="#import">Import</a></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo" href="#/"><span class="mark" data-mark="ring" aria-hidden="true"></span>pgsmith</a>
+    <nav class="nav__links" aria-label="Pages">
+      <div class="nav__item"><a class="nav__link" href="#/sql" data-route="sql">SQL</a></div>
+      <div class="nav__item"><a class="nav__link" href="#/tests" data-route="tests">Tests</a></div>
+      <div class="nav__item"><a class="nav__link" href="#/flags" data-route="flags">Flags</a></div>
+      <div class="nav__item"><a class="nav__link" href="#/rollouts" data-route="rollouts">Rollouts</a></div>
+      <div class="nav__item"><a class="nav__link" href="#/flagsmith" data-route="flagsmith">Flagsmith</a></div>
     </nav>
     <div class="nav__actions">
+      <details class="dbpill" data-db-pill>
+        <summary><span class="chip" data-boot-state data-state="busy">Starting Postgres</span></summary>
+        <div class="dbpill__pop" role="status">
+          <p class="pane-label">This page's database</p>
+          <ol class="boot" data-boot-list></ol>
+          <p class="note" data-boot-note></p>
+        </div>
+      </details>
       <a class="nav__link" href="https://github.com/SriPrarabdha/pgsmith">GitHub</a>
-      <a class="btn btn--primary" href="#tests" data-run-tests>Run the engine tests</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+<main id="main">
+  <section class="hero hero--centred" data-view="home" data-enter aria-labelledby="hero-h" id="top">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="#tests"><span>230 of 230 Flagsmith engine tests</span><span class="muted">Run them here</span></a>
-        <h1 id="hero-h">Flagsmith flags, evaluated in Postgres</h1>
-        <p class="hero__lead">pgsmith is an open-source Postgres extension that answers exactly as Flagsmith’s engine does. Here it runs in real PostgreSQL, in your browser.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#tests" data-run-tests>Run the engine tests<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://github.com/SriPrarabdha/pgsmith">Read the source</a></div>
+        <a class="pill" href="#/tests"><span>230 of 230 Flagsmith engine tests pass</span><span class="muted">Run them</span></a>
+        <h1 id="hero-h">Flagsmith’s flag engine, written in SQL</h1>
+        <p class="hero__lead">pgsmith is a Postgres extension that gives the same answers as Flagsmith’s SDKs, so a query or a row-level security policy can check a flag without leaving the database. This page has downloaded PostgreSQL 19, compiled to WebAssembly, and installed the pgsmith 0.1.0 release into it.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#/sql">Open the SQL console<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#/tests">Run Flagsmith’s tests</a></div>
       </div>
-      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="11" role="img" aria-label="PostgreSQL running in this browser tab: pgsmith installed, then every flag for user42 with Flagsmith's reason for each">
+      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="11" role="img" aria-label="PostgreSQL running in this page: pgsmith installed, then every flag for user42 with Flagsmith's reason for each">
         <div class="ly-piece pgw" aria-hidden="true">
-          <div class="pgw__bar"><span class="pgw__dots"><i></i><i></i><i></i></span><b>psql</b><span class="hide-sm">pgsmith 0.1.0 · PostgreSQL 19 in WebAssembly</span><span class="pgw__sp"></span><span class="chip" data-boot-state data-state="busy">Starting</span></div>
+          <div class="pgw__bar"><span class="pgw__dots"><i></i><i></i><i></i></span><b>psql</b><span class="hide-sm">pgsmith 0.1.0 on PostgreSQL 19 (WebAssembly)</span><span class="pgw__sp"></span><span class="chip" data-boot-state data-state="busy">Starting</span></div>
           <div class="pgw__body">
             <div class="pgw__side">
-              <p class="pane-label">In this tab</p>
-              <ol class="boot">
-                <li data-boot="pg">PostgreSQL started<time></time></li>
-                <li data-boot="ext">pgsmith 0.1.0 installed<time></time></li>
-                <li data-boot="env">Flagsmith environments loaded<time></time></li>
-                <li data-boot="users">10,000 users created<time></time></li>
-              </ol>
+              <p class="pane-label">Starting up</p>
+              <ol class="boot" data-boot-list></ol>
             </div>
             <div class="pgw__main">
               <pre class="sql"><span class="k">SELECT</span> feature, enabled, value, reason
@@ -201,78 +113,30 @@ code { font-family: var(--font-mono); font-size: .92em; }
     </div></div>
   </section>
 
-  <section class="section" id="tests" aria-labelledby="tests-h">
+  <section class="section" data-view="home" id="pages" aria-labelledby="pages-h">
     <div class="wrap">
       <div class="grid head-row">
-        <h2 id="tests-h" class="span-5">Flagsmith’s own test suite, run in your tab.</h2>
-        <p class="span-6 start-7 t-lead">230 cases from engine-test-data v3.13.2, fetched from Flagsmith’s repository when you press run, and checked on both of pgsmith’s tiers.</p>
+        <h2 id="pages-h" class="span-5">The pages of this playground</h2>
+        <p class="span-6 start-7 t-lead">Every page talks to the same PostgreSQL. A table you create in the SQL console is still there when you open the Flags page, until you reload.</p>
       </div>
-      <div class="pgw" role="group" aria-label="Engine test results" data-ui data-visual>
-        <div class="pgw__bar"><span class="pgw__dots"><i></i><i></i><i></i></span><b>engine-test-data v3.13.2</b><span class="hide-sm">github.com/Flagsmith/engine-test-data</span><span class="pgw__sp"></span><span class="chip" data-tests-state>Not run yet</span></div>
-        <div class="tiers">
-          <div class="tier"><div class="tier__h"><h3>Interpreter</h3><p class="note">PL/pgSQL, every case</p></div><div class="cells" data-cells="interpreter" aria-hidden="true"></div><p class="tally" data-tally="interpreter">0 / 230<small>passed</small></p></div>
-          <div class="tier"><div class="tier__h"><h3>Compiled</h3><p class="note">SQL the planner inlines</p></div><div class="cells" data-cells="compiled" aria-hidden="true"></div><p class="tally" data-tally="compiled">0 / 211<small>passed</small></p></div>
-        </div>
-        <div class="pgw__foot"><span class="legend"><span style="--c: var(--p-accent)">passed</span><span style="--c: #50605a">interpreter by design</span><span style="--c: #e59a8a">failed</span></span><span class="pgw__sp" data-tests-time role="status"></span><button class="ctl" type="button" data-run-tests-btn>Run the 230 cases</button></div>
+      <div class="page-cards">
+        <a class="page-card" href="#/sql"><span class="page-card__k">SQL console</span><span class="page-card__t">Write any SQL against pgsmith, or start from one of the examples: a backfill over 10,000 users, a row-level security policy that reads a flag, the query plan of a flag check.</span><code class="page-card__c">select * from flagsmith.flags('user42');</code></a>
+        <a class="page-card" href="#/tests"><span class="page-card__k">Engine tests</span><span class="page-card__t">Fetches the 230 cases of Flagsmith’s engine-test-data and runs each one on both of pgsmith’s tiers. Break pgsmith with one statement and watch the cases fail, then compare it with Flagsmith’s Python engine on inputs made up on the spot.</span><code class="page-card__c">flagsmith.evaluate_context(ctx, compiled)</code></a>
+        <a class="page-card" href="#/flags"><span class="page-card__k">Flags</span><span class="page-card__t">Type an identity and its traits. Each keystroke reruns <code>get_flags()</code> and shows the reason Flagsmith’s engine gives for every answer, and the segments the identity falls in.</span><code class="page-card__c">flagsmith.get_flags(id, traits, env)</code></a>
+        <a class="page-card" href="#/rollouts"><span class="page-card__k">Rollouts</span><span class="page-card__t">Drag a percentage split and FlagShift counts which of the 10,000 users would see a different flag, and names some of them, before the change ships.</span><code class="page-card__c">flagsmith.plan(env, candidate, 'app.users')</code></a>
+        <a class="page-card" href="#/flagsmith"><span class="page-card__k">Flagsmith</span><span class="page-card__t">Load an environment from Flagsmith’s API, a public demo project or your own, keep it in sync every five seconds, and check 50 users against the answers Flagsmith’s API gives.</span><code class="page-card__c">GET /api/v1/environment-document/</code></a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="flags" aria-labelledby="flags-h">
-    <div class="wrap">
-      <div class="grid head-row">
-        <h2 id="flags-h" class="span-5">Flags for any user, with any traits.</h2>
-        <p class="span-6 start-7 t-lead">Every change below runs <code>flagsmith.get_flags()</code> in this tab’s Postgres and shows Flagsmith’s reason for each answer.</p>
-      </div>
-      <div class="pgw frame-app" data-ui data-visual>
-        <div class="pgw__bar"><span class="pgw__dots"><i></i><i></i><i></i></span><b>flags</b><span class="hide-sm">one identity, every feature</span><span class="pgw__sp"></span><span class="note" data-flags-time></span></div>
-        <div class="pgw__body">
-          <form class="pgw__side" data-flags-form>
-            <div class="fld"><label for="f-env">Environment</label><select id="f-env" name="env"><option value="production">Production</option><option value="staging">Staging</option></select></div>
-            <div class="fld"><label for="f-id">Identity</label><input id="f-id" name="identifier" value="user42" autocomplete="off" spellcheck="false"></div>
-            <div class="fld"><label for="f-traits">Traits, as JSON</label><textarea id="f-traits" name="traits" spellcheck="false">{"plan": "enterprise", "country": "IN", "device": "ios"}</textarea></div>
-            <p class="note" data-flags-error role="status"></p>
-          </form>
-          <div class="pgw__main">
-            <pre class="sql" data-flags-sql></pre>
-            <table class="res" data-flags-result><thead><tr><th>feature</th><th>enabled</th><th>value</th><th>reason</th></tr></thead><tbody></tbody></table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="rollout" aria-labelledby="rollout-h">
-    <div class="wrap">
-      <div class="grid head-row">
-        <h2 id="rollout-h" class="span-5">A rollout plan, before the rollout.</h2>
-        <p class="span-6 start-7 t-lead">FlagShift loads the change as a candidate and compares both configurations over all 10,000 users, before anything ships.</p>
-      </div>
-      <div class="pgw frame-app" data-ui data-visual>
-        <div class="pgw__bar"><span class="pgw__dots"><i></i><i></i><i></i></span><b>flagshift plan</b><span class="hide-sm">production · app.users</span><span class="pgw__sp"></span><span class="note" data-plan-time></span></div>
-        <div class="pgw__body">
-          <div class="pgw__side">
-            <div class="fld"><label for="r-pct">The quarter_rollout split, per cent of users</label>
-              <div class="range"><input id="r-pct" type="range" min="0" max="100" step="5" value="50"><output for="r-pct" data-pct>50%</output></div></div>
-            <p class="note">Live in Production: 25%. The segment turns on <code>dark_mode</code> and serves <code>new_checkout</code> v2.</p>
-          </div>
-          <div class="pgw__main">
-            <pre class="sql" data-plan-sql></pre>
-            <table class="res" data-plan-result><thead><tr><th>feature</th><th>users who change</th><th>turned on</th><th>turned off</th></tr></thead><tbody></tbody></table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="install" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="install-h">
+  <section class="section" data-view="home" id="install" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="install-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
-        <h2 id="install-h">From your Flagsmith to your SQL in three steps</h2>
+        <h2 id="install-h">Putting pgsmith on your own database</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
-            <h3>Install pgsmith with one command</h3>
-            <p>Supabase and Amazon RDS run the release’s installer through pg_tle. Any PostgreSQL 14 to 18 takes the plain extension.</p>
+            <h3>Install the release</h3>
+            <p>On Supabase and Amazon RDS, pipe the release’s pg_tle installer into psql. On any other PostgreSQL from 14 to 18, build the extension and run CREATE EXTENSION.</p>
             <figure class="mo-pc__visual"><div class="pgw codecard" role="img" aria-label="The install command: the v0.1.0 installer piped into psql">
               <p class="pane-label">Supabase, Amazon RDS</p>
               <pre class="sql">curl -sL \
@@ -283,8 +147,8 @@ code { font-family: var(--font-mono); font-size: .92em; }
             </div></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Keep it in sync with Flagsmith</h3>
-            <p>A small service follows Flagsmith’s webhooks. On Supabase the database fetches its own environment document with pg_cron, its key kept in Vault.</p>
+            <h3>Point it at Flagsmith</h3>
+            <p>A small sync service listens for Flagsmith’s webhooks. On Supabase you can skip the service: pg_cron fetches the environment document from inside the database, with the key kept in Vault.</p>
             <figure class="mo-pc__visual"><div class="pgw codecard" role="img" aria-label="SQL that stores the server key in Vault, adds Flagsmith as a source and syncs every 30 seconds">
               <p class="pane-label">In the database, on Supabase</p>
               <pre class="sql"><span class="k">select</span> vault.create_secret(<span class="s">'ser.…'</span>, <span class="s">'flagsmith'</span>);
@@ -294,8 +158,8 @@ code { font-family: var(--font-mono); font-size: .92em; }
             </div></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Use flags where your data is</h3>
-            <p>Row-level security, ranking queries, backfills and reports read flags in the same query, with no SDK and no network call.</p>
+            <h3>Read flags in SQL</h3>
+            <p>Your queries call pgsmith in the same statement that reads your tables, so checking a flag never goes over the network.</p>
             <figure class="mo-pc__visual"><div class="pgw codecard" role="img" aria-label="A row-level security policy that shows each user the offers for the checkout Flagsmith serves them">
               <p class="pane-label">A row-level security policy</p>
               <pre class="sql"><span class="k">create policy</span> offers_for_my_checkout <span class="k">on</span> offers
@@ -309,65 +173,65 @@ code { font-family: var(--font-mono); font-size: .92em; }
     </div>
   </section>
 
-  <section class="section" id="import" aria-labelledby="import-h">
+  <section class="section" data-view="home" id="real" aria-labelledby="real-h">
     <div class="wrap">
       <div class="grid head-row">
-        <h2 id="import-h" class="span-5">Your own Flagsmith, read in your browser.</h2>
-        <p class="span-6 start-7 t-lead">Export an environment document with Flagsmith’s CLI and open it here. This tab’s Postgres reads it and checks your settings; nothing is uploaded.</p>
+        <h2 id="real-h" class="span-5">What is real on this page</h2>
+        <p class="span-6 start-7 t-lead">Most of it. The data is made up, and a few things a browser can’t do are done another way. The list fills in as the database starts.</p>
       </div>
-      <div class="pgw frame-app" data-ui data-visual>
-        <div class="pgw__bar"><span class="pgw__dots"><i></i><i></i><i></i></span><b>pgsmith doctor</b><span class="hide-sm">your environment document</span><span class="pgw__sp"></span><span class="chip" data-import-state>No document yet</span></div>
-        <div class="pgw__body">
-          <div class="pgw__side">
-            <p class="pane-label">1. Export it</p>
-            <code class="cmd">npx flagsmith-cli get ser.YOUR_KEY -e environment -o flagsmith.json</code>
-            <div class="drop fld"><label for="i-file">2. Open flagsmith.json</label><input id="i-file" type="file" accept="application/json,.json"></div>
-            <button class="ctl" type="button" data-import-demo>Check the demo’s Staging document</button>
-          </div>
-          <div class="pgw__main">
-            <pre class="sql" data-import-sql><span class="k">SELECT</span> topic, status, detail <span class="k">FROM</span> flagsmith.doctor();</pre>
-            <table class="res" data-import-result><thead><tr><th>topic</th><th>status</th><th>detail</th></tr></thead><tbody><tr><td colspan="3" class="off">Open a document to check it.</td></tr></tbody></table>
-          </div>
-        </div>
-      </div>
+      <dl class="facts" data-facts>
+        <div><dt>Database</dt><dd data-fact="version">Starting…</dd></div>
+        <div><dt>pgsmith</dt><dd data-fact="ext">The 0.1.0 release file, unchanged apart from two lines that only work inside CREATE EXTENSION.</dd></div>
+        <div><dt>Test cases</dt><dd>Fetched from <a href="https://github.com/Flagsmith/engine-test-data/tree/v3.13.2">Flagsmith/engine-test-data v3.13.2</a> through jsDelivr when you press Run on the Tests page. Nothing is bundled.</dd></div>
+        <div><dt>Flagsmith’s engine</dt><dd>The Tests page can download <code>flagsmith-flag-engine</code> 11.1.2 from PyPI and run it with Pyodide, Python compiled to WebAssembly.</dd></div>
+        <div><dt>Flagsmith’s API</dt><dd>The Flagsmith page calls it straight from your browser. Your key stays in memory and goes only to the URL you type.</dd></div>
+        <div><dt>Made up</dt><dd>The 10,000 users in <code>app.users</code>, and the Production and Staging environments, which were exported from a Flagsmith we ran locally.</dd></div>
+        <div><dt>Not here</dt><dd>PGlite is single-user and has no background workers, so pg_cron sync can’t run. The Flagsmith page polls from the browser instead.</dd></div>
+      </dl>
     </div>
   </section>
+
+<section data-view="sql" hidden></section>
+<section data-view="tests" hidden></section>
+<section data-view="flags" hidden></section>
+<section data-view="rollouts" hidden></section>
+<section data-view="flagsmith" hidden></section>
 </main>
 
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Run the engine tests</h2>
-        <p>Then install pgsmith on your own database: one command, BSD-3-Clause, the same licence as Flagsmith.</p>
+        <h2 id="close-h">Try it in the SQL console</h2>
+        <p>Then install pgsmith on your own database with one command. It is BSD-3-Clause, the same licence as Flagsmith.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#tests" data-run-tests>Run the engine tests<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="#/sql">Open the SQL console<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>pgsmith</a>
+          <a class="nav__logo" href="#/"><span class="mark" data-mark="ring" aria-hidden="true"></span>pgsmith</a>
           <p class="footer__lede">Flagsmith feature flags, evaluated inside Postgres.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Playground</h3><ul><li><a href="#tests">Engine tests</a></li><li><a href="#flags">Flags</a></li><li><a href="#rollout">Rollouts</a></li><li><a href="#import">Import</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Playground</h3><ul><li><a href="#/sql">SQL console</a></li><li><a href="#/tests">Engine tests</a></li><li><a href="#/flags">Flags</a></li><li><a href="#/rollouts">Rollouts</a></li><li><a href="#/flagsmith">Flagsmith</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/SriPrarabdha/pgsmith">Source on GitHub</a></li><li><a href="https://github.com/SriPrarabdha/pgsmith/tree/main/docs">Documentation</a></li><li><a href="https://github.com/SriPrarabdha/pgsmith/releases/tag/v0.1.0">Release 0.1.0</a></li><li><a href="https://github.com/SriPrarabdha/pgsmith/blob/main/demos/pgsmith-launch.mp4">Demo video</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Upstream</h3><ul><li><a href="https://github.com/Flagsmith/engine-test-data/pull/67">engine-test-data #67</a></li><li><a href="https://github.com/Flagsmith/flagsmith-nodejs-client/issues/335">Node SDK issue #335</a></li><li><a href="https://github.com/Flagsmith/flagsmith">Flagsmith</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 pgsmith contributors &nbsp; BSD-3-Clause</span>
-        <a class="credits" href="https://github.com/electric-sql/pglite">PostgreSQL in the browser: PGlite (Apache-2.0). Test cases: Flagsmith engine-test-data.</a>
+        <a class="credits" href="https://github.com/electric-sql/pglite">PostgreSQL in the browser: PGlite (Apache-2.0). Python in the browser: Pyodide (MPL-2.0). Test cases: Flagsmith engine-test-data.</a>
       </div>
     </div>
   </div>
 </footer>
 
 <nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href="#tests" data-run-tests>Run the engine tests</a>
+  <a class="btn btn--primary" href="#/sql">Open the SQL console</a>
 </nav>
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="app.js"></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
