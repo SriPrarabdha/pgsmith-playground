@@ -1,0 +1,3 @@
+[
+  {"check": "hero-lines", "target": "section.hero h1", "reason": "The h1 is final at 38 characters; the check fills it to the hero's 42-character maximum, which this pairing sets on three lines. The page's own h1 is checked on the screenshots at 1440 and 390."}
+]

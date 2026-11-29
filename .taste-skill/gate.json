@@ -1,0 +1,553 @@
+{
+ "start": "2026-11-29T15:49:42.552Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-29T16:03:47.883Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 39,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T16:06:49.955Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 30,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T16:09:47.896Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 8,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "Flagsmith feature flag evaluation inside Postgres, as an open-source extension",
+  "primary": "Run the engine tests",
+  "rounds": 3,
+  "start": "2026-11-29T15:49:42.552Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "f604e729c64e33e7:1324de45",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "f604e729c64e33e7",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "copy-headings",
+    "where": "h2#flags-h \"Any user, any traits, one query.\"",
+    "msg": "\"Any user, any traits, one query.\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"Move a rollout and see w\", \"Install it with one comm\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#flags-h \"Any user, any traits, one query.\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.wrap > div.hero-text > div.hero__c > p.hero__lead \"pgsmith is an open-source Postgres exten\"",
+    "msg": "body text in #8e948d on #161c1a reads 5.57:1 (needs 7:1); 5 like it, like \"230 cases from engine-\", \"Every change below run\", \"FlagShift loads the ch\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.wrap > div.hero-text > div.hero__c > p.hero__lead \"pgsmith is an open-source Postgres exten\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#tests / section#flags",
+    "msg": "503px between these sections, +71% against the median 295px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#tests / section#flags"
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#tests > div.wrap > div.pgw \"engine-test-data v3.13.2github.com/Flags\"",
+    "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#tests > div.wrap > div.pgw \"engine-test-data v3.13.2github.com/Flags\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#flags > div.wrap > div.pgw.frame-app \"flagsone identity, every feature4 ms Env\"",
+    "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#flags > div.wrap > div.pgw.frame-app \"flagsone identity, every feature4 ms Env\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#rollout > div.wrap > div.pgw.frame-app \"flagshift planproduction · app.users10,0\"",
+    "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (and 1 more like it: \"pgsmith doctoryour envir\") (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#rollout > div.wrap > div.pgw.frame-app \"flagshift planproduction · app.users10,0\""
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#tests section.section \"Flagsmith’s own test suite, run \"",
+    "msg": "its content fills 42% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#tests section.section \"Flagsmith’s own test suite, run \""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#install section.section \"From your Flagsmith to your SQL \"",
+    "msg": "framed, 66px of #import section.section \"Your own Flagsmith, read in your\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#install section.section \"From your Flagsmith to your SQL \""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#install \"From your Flagsmith to your SQL in three\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#install > div.wrap.mo-pc__grid \"From your Flagsmith to your SQL in three\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#install \"From your Flagsmith to your SQL in three\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Run the engine tests\"",
+    "msg": "\"Run the engine tests\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--centred / section#tests",
+    "msg": "180px between these sections, -39% against the median 295px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"pgsmith\"",
+    "msg": "\"pgsmith\" opens a section headed \"Flagsmith flags, evaluated in Postgres\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1) \"Import a documentRead in this tab only\"",
+    "msg": "\"Import a documentRead in this tab only\" opens a section headed \"Your own Flagsmith, read in your browser.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2) \"Install pgsmithOne command, any Postgres\"",
+    "msg": "\"Install pgsmithOne command, any Postgres\" opens a section headed \"From your Flagsmith to your SQL in three steps\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Flags\"",
+    "msg": "\"Flags\" opens a section headed \"Any user, any traits, one query.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link \"Install\"",
+    "msg": "\"Install\" opens a section headed \"From your Flagsmith to your SQL in three steps\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(5) > a.nav__link \"Import\"",
+    "msg": "\"Import\" opens a section headed \"Your own Flagsmith, read in your browser.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(1) > div.pgw.codecard > pre.sql:nth-of-type(1) \"curl -sL \\ https://github.com/SriPrarabd\"",
+    "msg": "a line of div.pgw.codecard fades out under its edge (\"curl -sL \\ https://git\"): drawn at a fraction of #c9d6cf on #0f1412, half-erased (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--secondary \"Read the source\"",
+    "msg": "the button \"Read the source\" (#232927) stands only 1.17:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#tests \"Flagsmith’s own test suite, run in your \"",
+    "msg": "40% of the section is empty: 288px under its last (div.pgw), in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2) \"run the engine tests\"",
+    "msg": "\"run the engine tests\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#tests / section#flags",
+    "msg": "515px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#tests \"Flagsmith’s own test suite, run in your \"",
+    "msg": "the content fills 44.1% of the section's height (397 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"Install it with one command Supabase and\"",
+    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Keep it in sync with Flagsmith A\", \"Use flags where your data is Row\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#tests / section#flags",
+    "msg": "274px between these sections, +33% against the median 206px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.pgw__body > form.pgw__side > div.fld:nth-of-type(3) > label \"Traits, as JSON\"",
+    "msg": "a line of div.pgw.frame-app fades out under its edge (\"Traits, as JSON\"): drawn at a fraction of #8e948d on #0f1412, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual > div.pgw.codecard > pre.sql:nth-of-type(1) \"curl -sL \\ https://github.com/SriPrarabd\"",
+    "msg": "a line of div.pgw.codecard fades out under its edge (\"curl -sL \\ https://git\"): drawn at a fraction of #c9d6cf on #0f1412, half-erased (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 132,
+   "layout": 7
+  }
+ },
+ "open": [
+  {
+   "check": "copy-headings",
+   "where": "h2#flags-h \"Any user, any traits, one query.\"",
+   "msg": "\"Any user, any traits, one query.\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"Move a rollout and see w\", \"Install it with one comm\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#flags-h \"Any user, any traits, one query.\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.wrap > div.hero-text > div.hero__c > p.hero__lead \"pgsmith is an open-source Postgres exten\"",
+   "msg": "body text in #8e948d on #161c1a reads 5.57:1 (needs 7:1); 5 like it, like \"230 cases from engine-\", \"Every change below run\", \"FlagShift loads the ch\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.wrap > div.hero-text > div.hero__c > p.hero__lead \"pgsmith is an open-source Postgres exten\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#tests / section#flags",
+   "msg": "503px between these sections, +71% against the median 295px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#tests / section#flags"
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#tests > div.wrap > div.pgw \"engine-test-data v3.13.2github.com/Flags\"",
+   "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#tests > div.wrap > div.pgw \"engine-test-data v3.13.2github.com/Flags\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#flags > div.wrap > div.pgw.frame-app \"flagsone identity, every feature4 ms Env\"",
+   "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#flags > div.wrap > div.pgw.frame-app \"flagsone identity, every feature4 ms Env\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#rollout > div.wrap > div.pgw.frame-app \"flagshift planproduction · app.users10,0\"",
+   "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (and 1 more like it: \"pgsmith doctoryour envir\") (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#rollout > div.wrap > div.pgw.frame-app \"flagshift planproduction · app.users10,0\""
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#tests section.section \"Flagsmith’s own test suite, run \"",
+   "msg": "its content fills 42% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#tests section.section \"Flagsmith’s own test suite, run \""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#install section.section \"From your Flagsmith to your SQL \"",
+   "msg": "framed, 66px of #import section.section \"Your own Flagsmith, read in your\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#install section.section \"From your Flagsmith to your SQL \""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 22,
+ "at": "2026-11-29T16:09:47.896Z",
+ "openTold": true
+}
